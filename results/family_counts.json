@@ -1,0 +1,442 @@
+[
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 1
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 2,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 2,
+    "BC": 1,
+    "BR": 2,
+    "BCDE": 0
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 0,
+    "BC": 1,
+    "BR": 1,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 1,
+    "continue": 1,
+    "R": 3,
+    "BC": 1,
+    "BR": 3,
+    "BCDE": 2
+  },
+  {
+    "B": 2,
+    "continue": 3,
+    "R": 1,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 2,
+    "BC": 0,
+    "BR": 2,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 0,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 1
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 1,
+    "BC": 2,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 0,
+    "continue": 1,
+    "R": 1,
+    "BC": 0,
+    "BR": 1,
+    "BCDE": 1
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 2,
+    "BC": 0,
+    "BR": 2,
+    "BCDE": 0
+  },
+  {
+    "B": 1,
+    "continue": 1,
+    "R": 2,
+    "BC": 1,
+    "BR": 1,
+    "BCDE": 2
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 2
+  },
+  {
+    "B": 2,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 1,
+    "BC": 0,
+    "BR": 1,
+    "BCDE": 0
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 1,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 2,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 2,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 1,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 1
+  },
+  {
+    "B": 0,
+    "continue": 1,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 3,
+    "BC": 2,
+    "BR": 3,
+    "BCDE": 0
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 0,
+    "BC": 2,
+    "BR": 2,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 2,
+    "BC": 2,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 1,
+    "BC": 1,
+    "BR": 1,
+    "BCDE": 1
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 3,
+    "BC": 2,
+    "BR": 2,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 1,
+    "BC": 2,
+    "BR": 1,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 2,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 2,
+    "R": 2,
+    "BC": 1,
+    "BR": 2,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 3,
+    "BC": 2,
+    "BR": 3,
+    "BCDE": 1
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 2,
+    "BC": 3,
+    "BR": 2,
+    "BCDE": 3
+  },
+  {
+    "B": 2,
+    "continue": 2,
+    "R": 1,
+    "BC": 3,
+    "BR": 2,
+    "BCDE": 3
+  },
+  {
+    "B": 3,
+    "continue": 3,
+    "R": 3,
+    "BC": 3,
+    "BR": 3,
+    "BCDE": 3
+  },
+  {
+    "B": 1,
+    "continue": 2,
+    "R": 0,
+    "BC": 2,
+    "BR": 1,
+    "BCDE": 3
+  },
+  {
+    "B": 0,
+    "continue": 0,
+    "R": 0,
+    "BC": 0,
+    "BR": 0,
+    "BCDE": 0
+  }
+]

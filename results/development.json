@@ -1,0 +1,83 @@
+{
+  "BFCL_development": {
+    "tasks": 16,
+    "pass_at_k": {
+      "1": 0.421875,
+      "2": 0.5625,
+      "4": 0.6875
+    },
+    "mixed_pairs": 9,
+    "prefix_selected_success": 5,
+    "full_selected_success": 8,
+    "tested_pairs_requiring_multiple_changes": 5
+  },
+  "AppWorld_diagnostic": {
+    "tasks": 14,
+    "pass1": 0.6428571428571429,
+    "pass4": 0.7857142857142857,
+    "selected_four": 11
+  },
+  "AppWorld_development": {
+    "tasks": 30,
+    "passed": {
+      "B": 22,
+      "BR": 26
+    },
+    "repeated_tasks": 24,
+    "repeated_passed": {
+      "B": 16,
+      "BR": 22
+    }
+  },
+  "equal_pool": {
+    "mixed": {
+      "cny": "1.80335956",
+      "tokens": "6500685",
+      "requests": "1230",
+      "tools": "6282",
+      "success": "39",
+      "oracle": "40"
+    },
+    "homogeneous": {
+      "cny": "1.71814676",
+      "tokens": "6500393",
+      "requests": "1230",
+      "tools": "6282",
+      "success": "38",
+      "oracle": "40"
+    }
+  },
+  "earlier_controls": {
+    "gepa": {
+      "initial_validation_score": 0.8,
+      "best_validation_score": 0.8,
+      "validation_tasks": 10,
+      "proposals_generated": 2,
+      "accepted_mutations": 0
+    },
+    "checklist": {
+      "vanilla": {
+        "n": 28,
+        "success": 17
+      },
+      "static": {
+        "n": 28,
+        "success": 16
+      },
+      "late": {
+        "n": 28,
+        "success": 17
+      }
+    },
+    "coverage": {
+      "direct": {
+        "n": 16,
+        "success": 7
+      },
+      "verified": {
+        "n": 16,
+        "success": 7
+      }
+    }
+  }
+}
