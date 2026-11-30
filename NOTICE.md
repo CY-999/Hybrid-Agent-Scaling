@@ -1,6 +1,6 @@
 # Attribution and Data Access
 
-本项目提供候选轨迹采样、程序化执行适配、盲选及统计代码。项目自编代码的再分发需另行取得作者授权。
+异质轨迹采样、AppWorld 程序化执行适配、证据投影、盲选和统计分析由本项目实现。项目自编代码的再分发需另行取得作者授权。
 
 [GEPA](https://github.com/gepa-ai/gepa) 采用 MIT 许可证，[BFCL 所在的 Gorilla 仓库](https://github.com/ShishirPatil/gorilla) 采用 Apache-2.0 许可证。[AppWorld](https://github.com/StonyBrookNLP/appworld) 的解释器与官方评分器采用 Apache-2.0 许可证。
 
