@@ -1,20 +1,18 @@
 # Heterogeneous Trajectory Search for Test-Time Scaling of LLM Agents
 
-同一个 Agent 可以走出多条看似合理的执行路径。哪些差异会改变任务结果，选择器又要等到什么时候才能看出差别？本项目从 BFCL 多轮工具调用的反事实诊断出发，在 AppWorld 上研究完整轨迹搜索。**Hybrid Best-of-2** 将同一模型在两种推理模式下生成的轨迹配对，仅凭执行证据选择其一。在覆盖 55 个任务族的独立评测中，该策略比单条 Non-thinking 轨迹多完成 27 道任务。
+本项目研究 LLM Agents 在多步工具调用与交互式任务中的测试时扩展（Test-Time Scaling）。Hybrid Best-of-2 在同一模型的两种推理模式下采样完整轨迹，并依据执行回执选择候选。AppWorld 独立测试用于评估任务成功率、任务族完成率和模型调用成本之间的权衡。
 
 ## Methodology
 
-早期实验复现了 GEPA 的指令反思优化。在 10 道 BFCL 验证题上，两次候选变异均未被接受。随后对 16 道开发题进行轨迹诊断：在 9 对一成一败的轨迹中，仅看第一轮能选对 5 对，看完整执行能选对 8 对。在所测反事实替换范围内，5 对需要联合改变多个轮次。这些开发集观察促使我们把搜索单位从单个动作扩展到整条执行轨迹。
-
-1. **异质采样。** DeepSeek Flash 针对同一指令分别以 Non-thinking 和 Thinking 模式生成一条轨迹。两条轨迹使用相同的工具、提示词与 16 步决策上限。
-2. **隔离执行。** 两个 AppWorld 实例从相同初态独立运行。每个实例中的 Python 解释器跨步保存变量，Agent 可以分页读取、编写循环、执行写操作并回读结果。
-3. **盲选。** 同模型选择器按确定性打乱的顺序查看用户目标、候选动作、截断的公开回执和提交标记，返回一个候选索引。私有思考、官方分数和隐藏状态均在选择器输入之外。官方评分用于评价所选轨迹；候选中只要有一条成功即计成功的 Oracle 仅用于离线分析。
+1. **Heterogeneous Trajectory Sampling.** DeepSeek Flash 针对同一任务分别以 Thinking 和 Non-thinking 模式生成一条轨迹。两条轨迹共享工具定义、提示词和 16 步决策上限。
+2. **Isolated Programmatic Execution.** 各候选在独立的 AppWorld 环境中从相同初始状态执行。持久化 Python 解释器跨步保留变量，支持分页读取、编程式操作和状态回读。
+3. **Execution-Grounded Trajectory Selection.** 同一模型以温度 0 进行盲选，输入为用户指令和经确定性打乱的匿名候选序列，每条轨迹保留工具动作、经截断的公开执行回执和提交标记。输出无法解析或索引无效时，依次按最终提交状态、末四步错误数和全程错误数排序，同分时沿用候选的原始顺序。官方评分独立用于评估所选轨迹和计算候选成功覆盖率。
 
 ![双模式轨迹在独立沙箱中执行，由同一盲选器根据公开回执选出一条轨迹](figures/architecture.svg)
 
 ## Experimental Results
 
-AppWorld Test-Normal 共 168 题。按预先固定的任务族顺序，先评测 28 族 84 题，再依照预算规则扩展至 **55 个完整任务族、165 题**。TGC 是成功题数占 165 题的比例；SGC 是三个变体全部成功的任务族占 55 族的比例。表中成本为每种策略在这 165 题上独立运行的折算费用，含相应选择器调用。
+预设主评测包含 AppWorld Test-Normal 的 28 个完整任务族（84 个任务），并按冻结的任务族顺序与预算规则扩展至 **55 个完整任务族、165/168 个任务**。TGC（Task Goal Completion）为成功任务占比。SGC（Scenario Goal Completion）为三个变体全部成功的任务族占比。表中费用为各策略在 165 个任务上独立运行的折算 API 成本，包含相应的选择器调用。
 
 | Method | Tasks passed | TGC | Families passed | SGC | API cost (CNY) |
 |---|---:|---:|---:|---:|---:|
@@ -25,9 +23,11 @@ AppWorld Test-Normal 共 168 题。按预先固定的任务族顺序，先评测
 | Ordinary Best-of-4 | 107 | 64.8% | 30 | 54.5% | 9.8821 |
 | **Hybrid Best-of-2** | **113** | **68.5%** | **30** | **54.5%** | **6.4455** |
 
-相对 Single Non-thinking，Hybrid 有 28 题改善、1 题退化，TGC 提升 **16.4 个百分点**（按族配对 Bootstrap 95% CI 为 +9.7 至 +23.6）。仅给仍在执行的单轨迹最多追加四步，TGC 已达 67.3%，与 Hybrid 相差两题；Hybrid 额外完整完成了 8 个任务族。
+- **Task Performance.** 相对 Single Non-thinking，Hybrid Best-of-2 的 TGC 与 SGC 分别提升 **16.4** 和 **20.0** 个百分点，按族配对 Bootstrap 的 95% CI 分别为 [9.7, 23.6] 和 [9.1, 32.7]。在预设的 84 个任务上，成功数由 42 增至 58。Extended Single 为达到步数上限且尚未提交或弃答的单轨迹追加至多四步，扩展评测的 TGC 达 67.3%。Hybrid 相对该基线多完成 2 个任务（TGC 差值 95% CI [−6.1, 9.1] 个百分点）和 8 个完整任务族。
+- **Selection Effectiveness.** Hybrid 的候选池在 118 个任务上包含至少一条成功轨迹，实际选中 113 个。在成功与失败候选并存的 **50 个任务**中，盲选选中成功轨迹 **45 次（90.0%）**。候选覆盖率以官方分数事后计算，仅用于估计给定候选池的 Oracle 上界。
+- **Computational Efficiency.** 相对 Ordinary Best-of-4，Hybrid 在实测 SGC 同为 54.5% 时，独立运行折算 API 成本降低 **34.8%**。两者的 TGC 差值 95% CI 为 [−3.6, 11.5] 个百分点。共享候选后的正式实验实际调用模型 11,069 次，消耗 54,613,487 tokens，计费 ¥15.5678。
 
-**候选覆盖与选择损失。** 普通四轨迹在 126 题上生成过成功候选，实际选中 107 题；混合双轨迹覆盖 118 题，选中 113 题。后者独立运行成本低 34.8%，TGC 差值的 95% CI 为 −3.6 至 +11.5 个百分点。开发集等生成预算对照中，混合与同模式重组分别成功 39/48 和 38/48 次，尚难单独量化模式混合的贡献。整个正式实验共享候选后实际使用 11,069 次模型请求、54,613,487 tokens，按用量计费 ¥15.5678。[分组统计与资源用量](results/summary.json)
+主评测、扩展评测与额外对照见[结果与资源统计](results/summary.json)。BFCL 轨迹诊断和等生成预算的候选重组对照见[开发集结果](results/development.json)。
 
 ![六种策略的任务成功率与单题模型成本](figures/pareto.svg)
 
@@ -42,7 +42,7 @@ AppWorld Test-Normal 共 168 题。按预先固定的任务族顺序，先评测
 
 ## Installation & Usage
 
-**离线结果复核。** 在仓库根目录使用 Python 3.12。以下命令重算六种策略的 TGC、SGC 与按族配对置信区间，无需模型凭据或任务数据。
+**Offline Result Verification.** 在仓库根目录使用 Python 3.12。脚本从已发布的任务族计数重算六种策略的 TGC、SGC 与按族配对置信区间。
 
 ```sh
 python3.12 -m venv .venv
@@ -51,7 +51,7 @@ python -m pip install -r requirements.txt
 python scripts/verify.py
 ```
 
-**AppWorld 执行。** 在单独的 Python 3.12 环境中安装运行依赖。将 `APPWORLD_ROOT` 指向专用、可写的数据目录，按上游流程准备 AppWorld 0.1.3.post1 与数据版本 0.1.0。[官方安装说明](https://github.com/StonyBrookNLP/appworld)
+**AppWorld Evaluation.** 在独立的 Python 3.12 环境中安装 AppWorld 0.1.3.post1。将 `APPWORLD_ROOT` 指向专用、可写的 AppWorld 根目录，并按上游说明准备数据版本 0.1.0。[官方安装说明](https://github.com/StonyBrookNLP/appworld)
 
 ```sh
 python -m pip install -r requirements-runtime.txt
@@ -60,8 +60,8 @@ appworld download data
 python src/run_family.py --help
 ```
 
-如需付费重采样，在仓库根目录的私有 `.env` 中设置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `TASK_MODEL=deepseek-flash`。导出 `APPWORLD_ROOT` 与正数人民币费用上限 `HYBRID_CAP_CNY` 后，使用 `python src/run_family.py --families 1 --execute` 运行冻结顺序中的第一个完整任务族及六个对照策略。逐题评分、选择与账本写入 `$APPWORLD_ROOT/runs/hybrid_public/`。独立候选需要可隔离的环境，托管模型重新采样可能产生不同轨迹。
+重新执行候选轨迹需在仓库根目录的私有 `.env` 中配置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `TASK_MODEL=deepseek-flash`，并导出 `APPWORLD_ROOT` 与正数人民币费用上限 `HYBRID_CAP_CNY`。执行 `python src/run_family.py --families 1 --execute` 会对冻结顺序中的首个任务族运行六种策略。脚本运行指定数量的连续任务族（1–56），原实验的成本窗口与扩容调度记录在[评测协议](config/protocol.json)中。评分、选择结果和费用账本写入 `$APPWORLD_ROOT/runs/hybrid_public/`。
 
 ## Acknowledgements
 
-[GEPA](https://github.com/gepa-ai/gepa/tree/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309) 用于早期指令优化复现；[BFCL](https://github.com/ShishirPatil/gorilla/tree/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard) 用于多轮诊断；[AppWorld](https://aclanthology.org/2024.acl-long.850/) 提供正式任务环境与评分器。最终策略在推理时采样和选择，沿用冻结的模型与指令。[CodeAct](https://proceedings.mlr.press/v235/wang24h.html) 与 [Scaling Test-time Compute for LLM Agents](https://arxiv.org/abs/2506.12928) 提供了程序化动作与轨迹级计算的研究背景。
+前期指令优化与多轮工具调用诊断分别使用 [GEPA](https://github.com/gepa-ai/gepa/tree/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309) 和 [BFCL](https://github.com/ShishirPatil/gorilla/tree/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard)。[AppWorld](https://aclanthology.org/2024.acl-long.850/) 提供正式评测环境和评分器。[CodeAct](https://proceedings.mlr.press/v235/wang24h.html) 与 [Scaling Test-time Compute for LLM Agents](https://arxiv.org/abs/2506.12928) 分别提供程序化动作和轨迹级推理计算的研究背景。
